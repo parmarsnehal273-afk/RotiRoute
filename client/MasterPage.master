@@ -1,0 +1,108 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <link href="Asesst/Css/client.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+            <div class="container">
+                <a class="navbar-brand " style="font-size:30px;" href="#">RotiRoute</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto justify-content-between gap-3">
+                        <li class="nav-item"><a class="nav-link active" href="home.aspx">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.aspx">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.aspx">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Menu</a>
+                            <ul class="submenu">
+                                <asp:Repeater ID="rptFoodTypeMenu" runat="server">
+                                    <ItemTemplate>
+                                        <li><a href='menu.aspx?FoodType=<%#Eval("Foodtypeid")%>'><%#Eval("Foodtype") %></a></li>
+                                    </ItemTemplate>
+                                </asp:Repeater>
+                               
+                            </ul>
+
+                        </li>
+                     
+                      
+
+                    </ul>
+                    <ul class="navbar-nav ms-auto ">
+                        <asp:Panel ID="PanelLogin" CssClass="d-flex" runat="server">
+                            <li class="nav-item"><a class="btn btn-warning ms-2" href="login.aspx">Login</a></li>
+                        <!--    <li class="nav-item"><a class="btn btn-outline-light ms-2" href="register.aspx">Register</a></li> -->
+
+                            <li class="nav-item"><a class="btn btn-outline-light ms-2" href="register.aspx">Registration</a>
+                            <ul class="submenu">
+                                    <li><a href="register.aspx">Customer</a></li>
+                                    <li><a  href="kitchenpatnerregister.aspx">Kitchen Partner</a></li>
+                                    <li><a  href="Deliverypartnerregister.aspx">Delivery Partner</a></li>
+                                </ul>
+                            </li>
+
+                        </asp:Panel>
+
+                        <asp:Panel ID="PanelWelcome" CssClass="d-flex" Visible="false" runat="server">
+                            <li class="nav-item"><a class="btn btn-outline-light ms-2" href="#">Welcome&nbsp;<label runat="server" id="lblName"></label></a>
+                                 <ul class="submenu">
+                                    <li><a href="profilepage.aspx">My Profile</a></li>
+                                    <li ><a  href="showorders.aspx">Show orders</a></li>
+
+                                   
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a class="btn btn-outline-light ms-2" href="cart.aspx">Cart&nbsp;</a></li>
+                                <li class="nav-item"><a class="btn btn-outline-light ms-2">Report&nbsp;</a>
+                                    <ul class="submenu">
+                                    <li><a href="Datereportlist.aspx">Date</a></li>
+                                         <li><a href="MonthReportList.aspx">Month</a></li>
+                                         <li><a href="yearListreport.aspx">Year</a></li>
+                                         <li><a href="Financeyearlist.aspx">Financeyear</a></li>
+                                    
+
+                                   
+                                </ul>
+                                </li>
+                            
+                            <li class="nav-item">
+                                <asp:LinkButton Text="Logout" CssClass="btn btn-warning ms-2" ID="lnkLogout" OnClick="lnkLogout_Click" runat="server" /></li>
+                        </asp:Panel>
+                    </ul>
+                </div>   
+
+            </div>
+        </nav>
+       
+            <asp:ContentPlaceHolder ID="ContentPage" runat="server">
+        </asp:ContentPlaceHolder>
+
+        <footer>
+            <div class="container text-center">
+                <p class="mb-0">© <%=System.DateTime.Now.Year %> RotiRoute. All rights reserved. Designed & Develop By Bansi Patel & Snehal Parmar</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="Asesst/Js/Main.js"></script>
+       
+
+        <asp:ContentPlaceHolder ID="ContentJavaScript" runat="server"></asp:ContentPlaceHolder>
+
+    </form>
+
+</body>
+</html>

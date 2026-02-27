@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitchen Partner Registration Successful</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CDN (limited support in some email clients) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f8;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .email-wrapper {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .email-header {
+            background-color: #198754;
+            color: #ffffff;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .email-body {
+            padding: 30px;
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background-color: #f8f9fa;
+            border: 1px solid #e3e3e3;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+        }
+
+        .email-footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #777777;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="email-wrapper shadow-sm">
+
+            <!-- Header -->
+            <div class="email-header">
+                <h2 class="mb-0">Kitchen Partner Registration Successful 🍽️</h2>
+            </div>
+
+            <!-- Body -->
+            <div class="email-body">
+                <p>Dear <strong>{{KitchenPartnerName}}</strong>,</p>
+
+                <p>
+                    Congratulations! Your <strong>Kitchen Partner account</strong> has been successfully registered.
+                </p>
+
+                <!-- Account Details -->
+                <div class="info-box">
+                    <p class="mb-1"><strong>Login Details:</strong></p>
+                    <p class="mb-1">📧 <strong>Email:</strong> {{EmailAddress}}</p>
+                    <p class="mb-0">🔑 <strong>Temporary Password:</strong> {{Password}}</p>
+                </div>
+
+                <p>
+                    For security reasons, we strongly recommend changing your password after your first login.
+                </p>
+
+                <!-- Verify Email Button -->
+                <div class="text-center my-4">
+                    <a href="{{VerifyEmailLink}}" class="btn btn-success text-white">
+                        Verify Your Email Address
+                    </a>
+                </div>
+
+                <p>
+                    Please verify your email address to activate your account and start receiving orders.
+                </p>
+
+                <p class="mt-4">
+                    Welcome aboard, and we look forward to growing together!
+                </p>
+
+                <p>
+                    Best regards,<br>
+                    <strong>Kitchen Partner Support Team</strong>
+                </p>
+            </div>
+
+            <!-- Footer -->
+            <div class="email-footer">
+                © [Year] Kitchen Partner Platform. All rights reserved.<br>
+                This is an automated email. Please do not reply.
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

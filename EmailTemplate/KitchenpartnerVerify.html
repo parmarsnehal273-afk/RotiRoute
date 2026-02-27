@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .email-box {
+            max-width: 600px;
+            background: #ffffff;
+            margin: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(90deg,#28a745,#20c997);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 30px;
+            color: #333;
+        }
+
+        .btn-login {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: #28a745;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .highlight {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="email-box">
+
+        <!-- Header -->
+        <div class="header">
+            <h2>✅ Account Verified Successfully</h2>
+            <p>Kitchen Partner Web Portal</p>
+        </div>
+
+        <!-- Body -->
+        <div class="content">
+            <h4>Hello {{KitchenPartnerName}},</h4>
+
+            <p>
+                We are pleased to inform you that your <strong>{{EmailAddress}} Account</strong> has been
+                <span class="highlight">successfully verified</span> by the Admin team.
+            </p>
+
+            <p>
+                You can now log in to your Kitchen Partner Dashboard and start managing your business.
+            </p>
+
+            <p>Through your dashboard, you can:</p>
+
+            <ul>
+                <li>🍽️ Add, update, or manage your food menu</li>
+                <li>📦 Receive and manage customer orders</li>
+                <li>📊 Update order status in real-time</li>
+                <li>💰 Track your earnings and performance</li>
+            </ul>
+
+            <div style="text-align:center;">
+                <!-- Replace with your actual login URL -->
+                <a href="https://yourwebsite.com/kitchen/login" class="btn-login">
+                    Login to Kitchen Portal
+                </a>
+            </div>
+
+            <p style="margin-top:25px;">
+                If you experience any issues logging in, please contact our support team.
+            </p>
+
+            <p>
+                Best Regards,<br>
+                <strong>Admin Team</strong><br>
+                Your Company Name
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © [Year] Your Company Name. All rights reserved.<br>
+            This is an automated email. Please do not reply.
+        </div>
+
+    </div>
+
+</body>
+</html>

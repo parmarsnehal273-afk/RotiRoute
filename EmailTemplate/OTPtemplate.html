@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .email-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .otp-box {
+            font-size: 32px;
+            letter-spacing: 8px;
+            font-weight: bold;
+            background: #f1f3f5;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 20px 0;
+            color: #0d6efd;
+        }
+
+        .btn-verify {
+            background: #0d6efd;
+            color: white !important;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .email-footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #6c757d;
+        }
+
+        .timer {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="email-container">
+
+        <!-- Header -->
+        <div class="email-header">
+            <h3>🔐 OTP Verification</h3>
+            <p>Secure Login Confirmation</p>
+        </div>
+
+        <!-- Body -->
+        <div class="email-body">
+            <h5>Hello {{username}},</h5>
+
+            <p>Your One-Time Password (OTP) for verification is:</p>
+
+            <!-- Replace 123456 dynamically from backend -->
+            <div class="otp-box" id="otpCode">
+                {{otp}}
+            </div>
+
+            <p>This OTP is valid for <span class="timer" id="countdown">05:00</span> minutes.</p>
+
+            <a href="https://yourwebsite.com/verify-otp" class="btn-verify">
+                Verify Now
+            </a>
+
+            <p class="mt-4">
+                If you did not request this OTP, please ignore this email.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="email-footer">
+            © [Year] Your Company Name | All Rights Reserved <br>
+            This is an automated message, please do not reply.
+        </div>
+
+    </div>
+
+
+    <!-- Countdown Script (Works only in browser preview) -->
+    <script>
+        let time = 300; // 5 minutes in seconds
+        let countdownElement = document.getElementById("countdown");
+
+        let timer = setInterval(function () {
+            let minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+            countdownElement.innerHTML = minutes + ":" + seconds;
+
+            if (time <= 0) {
+                clearInterval(timer);
+                countdownElement.innerHTML = "Expired";
+            }
+            time--;
+        }, 1000);
+    </script>
+
+
+</body>
+</html>

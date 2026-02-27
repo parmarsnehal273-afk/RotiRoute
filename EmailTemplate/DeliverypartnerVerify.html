@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Partner Account Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(135deg,#ff4d4d,#ff7a00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .verify-btn {
+            background: #28a745;
+            color: white !important;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+            .verify-btn:hover {
+                background: #218838;
+            }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="email-container">
+
+            <!-- Header -->
+            <div class="header">
+                <h2>🚚 Delivery Partner Account Verification</h2>
+                <p>Welcome to Our Delivery Team!</p>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4">
+
+                <h5>Hello <b>{{DeliveryPartnerName}}</b>,</h5>
+
+                <p>
+                    Thank you for registering as a Delivery Partner.
+                    Please verify your {{EmailAddress}} account to activate your account and start receiving delivery orders.
+                </p>
+
+                <div class="text-center my-4">
+                    <a href="https://yourwebsite.com/VerifyDeliveryPartner.aspx?uid=123"
+                       class="verify-btn">
+                        ✅ Verify My Account
+                    </a>
+                </div>
+
+                <div class="info-box mt-3">
+                    <b>After Verification You Can:</b>
+                    <ul class="mb-0">
+                        <li>Login to Delivery Partner Dashboard</li>
+                        <li>View & Accept Customer Orders</li>
+                        <li>Track Earnings & Delivery Status</li>
+                        <li>Update Profile & Documents</li>
+                    </ul>
+                </div>
+
+                <p class="mt-4">
+                    If you did not create this account, please ignore this email.
+                </p>
+
+                <p>
+                    Regards,<br>
+                    <b>Admin Team</b><br>
+                    Your Company Name
+                </p>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                © [Year] Your Company Name. All Rights Reserved.<br>
+                Need Help? Contact support@yourwebsite.com
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
